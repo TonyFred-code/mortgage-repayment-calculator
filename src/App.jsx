@@ -7,7 +7,10 @@ export default function App() {
             <h1 className="capitalize text-slate-900 font-bold text-2xl">
               mortgage calculator
             </h1>
-            <button type="reset" className="capitalize underline">
+            <button
+              type="reset"
+              className="capitalize underline cursor-pointer"
+            >
               clear all
             </button>
           </header>
@@ -16,17 +19,17 @@ export default function App() {
             <label htmlFor="mortgage_amount" className="capitalize">
               mortgage amount
             </label>
-            <div className="border border-slate-500 rounded-sm flex gap-2">
-              <span className="bg-slate-100 px-3 py-2 rounded-tl-sm rounded-bl-sm font-bold">
-                £
-              </span>
+            <div className="border border-slate-500 rounded-sm flex gap-2 has-focus:border-lime hover:border-lime group">
               <input
                 type="text"
                 name="mortgage_amount"
                 id="mortgage_amount"
                 inputMode="numeric"
-                className="flex-1"
+                className="flex-1 font-bold text-slate-900 peer order-1 outline-none caret-slate-900"
               />
+              <span className="bg-slate-100 px-3 py-2 rounded-tl-sm rounded-bl-sm font-bold peer-focus:bg-lime group-hover:bg-lime inline-block peer-focus:text-slate-900 peer-focus:font-black">
+                £
+              </span>
             </div>
           </div>
 
@@ -35,15 +38,15 @@ export default function App() {
               <label htmlFor="mortgage_term" className="capitalize">
                 mortgage term
               </label>
-              <div className="border border-slate-500 rounded-sm flex gap-2">
+              <div className="border border-slate-500 rounded-sm flex gap-2 has-focus:border-lime hover:border-lime group">
                 <input
                   type="text"
                   name="mortgage_term"
                   id="mortgage_term"
                   inputMode="numeric"
-                  className="flex-1"
+                  className="flex-1 font-bold text-slate-700 peer outline-none caret-slate-900 pl-2"
                 />
-                <span className="bg-slate-100 px-3 py-2 rounded-tr-sm rounded-br-sm font-bold">
+                <span className="bg-slate-100 px-3 py-2 rounded-tr-sm rounded-br-sm font-bold peer-focus:bg-lime group-hover:bg-lime inline-block peer-focus:text-slate-900 peer-focus:font-black">
                   years
                 </span>
               </div>
@@ -52,15 +55,15 @@ export default function App() {
               <label htmlFor="interest_rate" className="capitalize">
                 interest rate
               </label>
-              <div className="border border-slate-500 rounded-sm flex gap-2">
+              <div className="border border-slate-500 rounded-sm flex gap-2 has-focus:border-lime hover:border-lime group">
                 <input
                   type="text"
-                  name="mortgage_amount"
-                  id="mortgage_amount"
+                  name="interest_rate"
+                  id="interest_rate"
                   inputMode="numeric"
-                  className="flex-1"
+                  className="flex-1 font-bold text-slate-700 peer outline-none caret-slate-900 pl-2"
                 />
-                <span className="bg-slate-100 px-3 py-2 rounded-tr-sm rounded-br-sm font-bold">
+                <span className="bg-slate-100 px-3 py-2 rounded-tr-sm rounded-br-sm font-bold peer-focus:bg-lime group-hover:bg-lime inline-block peer-focus:text-slate-900 peer-focus:font-black">
                   %
                 </span>
               </div>
@@ -70,39 +73,37 @@ export default function App() {
           <fieldset className="space-y-2.5">
             <legend className="capitalize">mortgage type</legend>
             <div className="space-y-2">
-              <div className="border border-slate-500 rounded-sm p-1.5 space-x-1.5 md:p-2">
+              <label className="capitalize font-bold text-slate-900 flex items-center p-1.5 md:p-2 gap-1.5 md:gap-2 border border-slate-500 rounded-sm cursor-pointer hover:bg-lime/10 has-checked:border-lime has-checked:bg-lime/20 hover:border-lime">
                 <input
                   type="radio"
                   name="mortgage_type"
                   id="mortgage_type_repayment"
+                  className="sr-only peer"
                 />
-                <label
-                  htmlFor="mortgage_type_repayment"
-                  className="capitalize font-bold text-slate-900"
-                >
-                  repayment
-                </label>
-              </div>
-              <div className="border border-slate-500 rounded-sm p-1.5 space-x-1.5 md:p-2">
+                <span className="flex items-center justify-center size-4.5 border border-slate-700 rounded-full peer-checked:border-2 peer-checked:border-lime *:hidden peer-checked:*:inline">
+                  <span className="size-2.5 rounded-full bg-lime transition-all duration-150"></span>
+                </span>
+                <span>repayment</span>
+              </label>
+              <label className="capitalize font-bold text-slate-900 border border-slate-500 rounded-sm p-1.5 space-x-1.5 md:p-2 flex items-center gap-1.5 md:gap-2  cursor-pointer hover:bg-lime/10 has-checked:border-lime has-checked:bg-lime/20 hover:border-lime">
                 <input
                   type="radio"
                   name="mortgage_type"
                   id="mortgage_type_interest"
+                  className="sr-only peer"
                 />
-                <label
-                  htmlFor="mortgage_type_interest"
-                  className="capitalize font-bold text-slate-900"
-                >
-                  interest only
-                </label>
-              </div>
+                <span className="flex items-center justify-center size-4.5 border border-slate-700 rounded-full peer-checked:border-2 peer-checked:border-lime *:hidden peer-checked:*:inline">
+                  <span className="size-2.5 rounded-full bg-lime  transition-all duration-15"></span>
+                </span>
+                <span>interest only</span>
+              </label>
             </div>
           </fieldset>
 
           <div>
             <button
               type="submit"
-              className="flex gap-2 rounded-full px-4 py-2.5 bg-lime text-slate-900 w-full items-center justify-center font-bold capitalize lg:w-9/12"
+              className="flex gap-2 rounded-full px-4 py-2.5 bg-lime text-slate-900 w-full items-center justify-center font-bold capitalize lg:w-9/12 hover:bg-lime/80 cursor-pointer shadow-key active:shadow-none active:translate-y-0.5"
             >
               <span>
                 <img
