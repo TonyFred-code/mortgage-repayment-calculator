@@ -1,8 +1,25 @@
+import { useState } from "react";
+
 export default function App() {
+  const [showResults, setShowResults] = useState(false);
+
+  function handleFormSubmit(event) {
+    event.preventDefault();
+
+    console.log(event);
+    setShowResults(true);
+  }
+
   return (
     <div className="min-h-dvh md:flex flex-col items-center justify-center md:py-8">
       <div className="w-full max-w-lg lg:max-w-4xl xl:max-w-5xl lg:flex bg-white md:rounded-xl lg:rounded-2xl">
-        <form className="px-5 py-8 md:py-8 lg:px-7 lg:py-10 space-y-7 flex-1">
+        <form
+          className="px-5 py-8 md:py-8 lg:px-7 lg:py-10 space-y-7 flex-1"
+          onSubmit={handleFormSubmit}
+          onChange={() => {
+            if (showResults) setShowResults(false);
+          }}
+        >
           <header className="flex flex-col lg:flex-row lg:items-center lg:justify-between items-start gap-1">
             <h1 className="capitalize text-slate-900 font-bold text-2xl">
               mortgage calculator
@@ -10,6 +27,7 @@ export default function App() {
             <button
               type="reset"
               className="capitalize underline cursor-pointer"
+              onClick={() => setShowResults(false)}
             >
               clear all
             </button>
@@ -85,7 +103,7 @@ export default function App() {
                 </span>
                 <span>repayment</span>
               </label>
-              <label className="capitalize font-bold text-slate-900 border border-slate-500 rounded-sm p-1.5 space-x-1.5 md:p-2 flex items-center gap-1.5 md:gap-2  cursor-pointer hover:bg-lime/10 has-checked:border-lime has-checked:bg-lime/20 hover:border-lime">
+              <label className="capitalize font-bold text-slate-900 border border-slate-500 rounded-sm p-1.5 md:p-2 flex items-center gap-1.5 md:gap-2  cursor-pointer hover:bg-lime/10 has-checked:border-lime has-checked:bg-lime/20 hover:border-lime">
                 <input
                   type="radio"
                   name="mortgage_type"
@@ -117,17 +135,45 @@ export default function App() {
           </div>
         </form>
 
-        <section className="flex-1">
-          <div className="bg-slate-900 flex flex-col h-full items-center p-4 text-center gap-2.5 md:rounded-b-xl lg:rounded-br-2xl lg:rounded-tr-2xl lg:rounded-bl-[75px]">
-            <div>
-              <img src="/images/illustration-empty.svg" alt="" />
+        <section className="flex-1 bg-slate-900/90 text-slate-500 flex items-center p-6 gap-2.5 md:rounded-b-xl lg:rounded-br-2xl justify-center lg:rounded-tr-2xl lg:rounded-bl-[75px]">
+          {showResults ? (
+            <div className="h-full flex flex-col gap-4">
+              <h2 className="text-white font-bold text-2xl">Your results</h2>
+              <p className="mb-4 text-sm">
+                Your results are shown below based on the information you
+                provided. To adjust the results, edit the form and click
+                &quot;calculate repayments&quot; again.
+              </p>
+              <div className="bg-slate-900 shadow-results rounded-t-md p-4 space-y-3.5 md:p-5">
+                <p className="flex flex-col gap-2">
+                  <span>Your monthly repayments</span>
+                  <span className="text-lime text-[42px] font-bold">
+                    £1,797.74
+                  </span>
+                </p>
+                <hr />
+                <p className="flex flex-col gap-2">
+                  <span>Total you&apos;ll repay over the term</span>
+                  <span className="text-white text-2xl font-bold">
+                    £539,322.94
+                  </span>
+                </p>
+              </div>
             </div>
-            <h2 className="text-white font-bold text-xl">Results shown here</h2>
-            <p className="text-slate-300">
-              Complete the form and click &quot;calculate repayments&quot; to
-              see what your monthly repayments would be.
-            </p>
-          </div>
+          ) : (
+            <div className="flex-col h-full flex items-center justify-center text-center gap-3">
+              <div>
+                <img src="/images/illustration-empty.svg" alt="" />
+              </div>
+              <h2 className="text-white font-bold text-xl">
+                Results shown here
+              </h2>
+              <p className="text-slate-300">
+                Complete the form and click &quot;calculate repayments&quot; to
+                see what your monthly repayments would be.
+              </p>
+            </div>
+          )}
         </section>
       </div>
     </div>
