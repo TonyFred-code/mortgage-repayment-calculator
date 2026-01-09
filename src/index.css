@@ -21,7 +21,7 @@
   html,
   body {
     font-size: 16px;
-    @apply font-plus-jakarta-sans bg-slate-100;
+    @apply font-plus-jakarta-sans bg-slate-100 text-slate-700;
   }
 }
 
