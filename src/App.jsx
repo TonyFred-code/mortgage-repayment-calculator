@@ -104,6 +104,15 @@ export default function App() {
     }
 
     const match = rawAmount.match(/^\d+(\.\d{0,2})?/);
+    const finalAmount = match ? match[0] : "";
+
+    if (finalAmount && Number(finalAmount) >= 1_000_000_000_000) {
+      toast("Amount is over the 1,000,000,000,000 value limit", {
+        type: "warning",
+      });
+      return;
+    }
+
     setAmountDetails({
       ...amountDetails,
       value: match ? match[0] : "",
