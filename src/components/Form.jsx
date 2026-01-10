@@ -304,11 +304,11 @@ export default function Form({ setShowResults, processFormData }) {
               checked={typeDetails.value === "repayment"}
             />
             <span className="flex items-center justify-center size-4.5 border border-slate-700 rounded-full peer-checked:border-2 peer-checked:border-lime *:hidden peer-checked:*:inline">
-              <span className="size-2.5 rounded-full bg-lime transition-all duration-150"></span>
+              <span className="size-2.5 rounded-full bg-lime transition-all duration-200"></span>
             </span>
             <span>repayment</span>
           </label>
-          <label className="capitalize font-bold text-slate-900 border border-slate-500 rounded-sm p-1.5 md:p-2 flex items-center gap-1.5 md:gap-2 cursor-pointer hover:bg-lime/10 has-checked:border-lime has-focus:bg-lime-10 focus:bg-lime/10 has-checked:bg-lime/20 hover:border-lime focus:border-lime">
+          <label className="capitalize font-bold text-slate-900 border border-slate-500 rounded-sm p-1.5 md:p-2 flex items-center gap-1.5 md:gap-2 cursor-pointer hover:bg-lime/10 has-checked:border-lime has-focus:bg-lime/10 focus:bg-lime/10 has-checked:bg-lime/20 hover:border-lime focus:border-lime">
             <input
               type="radio"
               name="mortgage_type"
@@ -319,7 +319,7 @@ export default function Form({ setShowResults, processFormData }) {
               checked={typeDetails.value === "interest"}
             />
             <span className="flex items-center justify-center size-4.5 border border-slate-700 rounded-full peer-checked:border-2 peer-checked:border-lime *:hidden peer-checked:*:inline">
-              <span className="size-2.5 rounded-full bg-lime  transition-all duration-15"></span>
+              <span className="size-2.5 rounded-full bg-lime transition-all duration-200"></span>
             </span>
             <span>interest only</span>
           </label>
@@ -345,6 +345,6 @@ export default function Form({ setShowResults, processFormData }) {
 }
 
 Form.propTypes = {
-  processFormData: func,
-  setShowResults: func,
+  processFormData: func.isRequired,
+  setShowResults: func.isRequired,
 };
