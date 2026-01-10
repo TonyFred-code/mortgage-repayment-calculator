@@ -345,6 +345,6 @@ export default function Form({ setShowResults, processFormData }) {
 }
 
 Form.propTypes = {
-  processFormData: func,
-  setShowResults: func,
+  processFormData: func.isRequired,
+  setShowResults: func.isRequired,
 };
