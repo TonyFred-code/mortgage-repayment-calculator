@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
+import { calculateMortgage } from "./helpers/mortgage.js";
 
 export default function App() {
   const [showResults, setShowResults] = useState(false);
@@ -20,6 +21,21 @@ export default function App() {
     value: "",
     error: null,
   });
+  const [results, setResults] = useState({
+    monthlyRepayment: 0,
+    totalRepayment: 0,
+  });
+
+  function processFormData() {
+    setResults(
+      calculateMortgage(
+        Number(amountDetails.value),
+        Number(termsDetails.value),
+        Number(interestDetails.value),
+        typeDetails.value
+      )
+    );
+  }
 
   function handleFormSubmit(event) {
     event.preventDefault();
@@ -74,6 +90,7 @@ export default function App() {
       return;
     }
 
+    processFormData();
     setShowResults(true);
   }
 
@@ -286,7 +303,7 @@ export default function App() {
           <fieldset className="space-y-2.5">
             <legend className="capitalize">mortgage type</legend>
             <div className="space-y-2">
-              <label className="capitalize font-bold text-slate-900 flex items-center p-1.5 md:p-2 gap-1.5 md:gap-2 border border-slate-500 rounded-sm cursor-pointer hover:bg-lime/10 has-checked:border-lime has-checked:bg-lime/20 has-focus:outline-lime hover:border-lime">
+              <label className="capitalize font-bold text-slate-900 flex items-center p-1.5 md:p-2 gap-1.5 md:gap-2 border border-slate-500 rounded-sm cursor-pointer hover:bg-lime/10 has-checked:border-lime focus:bg-lime/10 focus:border-lime has-checked:bg-lime/20 has-focus:bg-lime/10 hover:border-lime">
                 <input
                   type="radio"
                   name="mortgage_type"
@@ -301,7 +318,7 @@ export default function App() {
                 </span>
                 <span>repayment</span>
               </label>
-              <label className="capitalize font-bold text-slate-900 border border-slate-500 rounded-sm p-1.5 md:p-2 flex items-center gap-1.5 md:gap-2  cursor-pointer hover:bg-lime/10 has-checked:border-lime has-checked:bg-lime/20 hover:border-lime">
+              <label className="capitalize font-bold text-slate-900 border border-slate-500 rounded-sm p-1.5 md:p-2 flex items-center gap-1.5 md:gap-2 cursor-pointer hover:bg-lime/10 has-checked:border-lime has-focus:bg-lime-10 focus:bg-lime/10 has-checked:bg-lime/20 hover:border-lime focus:border-lime">
                 <input
                   type="radio"
                   name="mortgage_type"
@@ -352,14 +369,20 @@ export default function App() {
                 <p className="flex flex-col gap-2">
                   <span>Your monthly repayments</span>
                   <span className="text-lime text-[42px] font-bold">
-                    £1,797.74
+                    {new Intl.NumberFormat("en-UK", {
+                      style: "currency",
+                      currency: "GBP",
+                    }).format(results.monthlyRepayment)}
                   </span>
                 </p>
                 <hr />
                 <p className="flex flex-col gap-2">
                   <span>Total you&apos;ll repay over the term</span>
                   <span className="text-white text-2xl font-bold">
-                    £539,322.94
+                    {new Intl.NumberFormat("en-UK", {
+                      style: "currency",
+                      currency: "GBP",
+                    }).format(results.totalRepayment)}
                   </span>
                 </p>
               </div>
