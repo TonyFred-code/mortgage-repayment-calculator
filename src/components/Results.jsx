@@ -1,4 +1,4 @@
-import { func, number, shape } from "prop-types";
+import { bool, number, shape } from "prop-types";
 
 export default function Results({ results, showResults }) {
   const { monthlyRepayment, totalRepayment } = results;
@@ -52,7 +52,7 @@ export default function Results({ results, showResults }) {
 }
 
 Results.propTypes = {
-  showResults: func,
+  showResults: bool.isRequired,
   results: shape({
     monthlyRepayment: number.isRequired,
     totalRepayment: number.isRequired,
