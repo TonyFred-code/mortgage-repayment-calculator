@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- COLORS ---- */
+  /* PRIMARY */
+  --color-lime: hsl(61, 70%, 52%);
+  --color-red: hsl(4, 69%, 50%);
+  /* NEUTRAL */
+  --color-white: hsl(0, 0%, 100%);
+  --color-slate-100: hsl(202, 86%, 94%);
+  --color-slate-300: hsl(203, 41%, 72%);
+  --color-slate-500: hsl(200, 26%, 54%);
+  --color-slate-700: hsl(200, 24%, 40%);
+  --color-slate-900: hsl(202, 55%, 16%);
+
+  /* ---- FONTS ---- */
+  --font-plus-jakarta-sans: "Plus Jakarta Sans";
+
+  /* ---- BOX SHADOW */
+  --shadow-key: 0 3px 0 hsl(61, 96%, 34%);
+  --shadow-results: 0 -3px 0 var(--color-lime);
+}
+
+@layer base {
+  html,
+  body {
+    @apply text-base font-plus-jakarta-sans bg-slate-100 text-slate-700;
+  }
+
+  input:not(input[type="radio"]) {
+    @apply max-w-full w-full;
+  }
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/PlusJakartaSans-VariableFont_wght.ttf") format("truetype");
+  font-weight: 500 700;
+  font-display: swap;
+}
